@@ -1,0 +1,246 @@
+<!doctype html>
+<html lang="id" class="h-full">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>APPAKABAJI Learning App</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://cdn.jsdelivr.net/npm/lucide@0.263.0/dist/umd/lucide.min.js"></script>
+  <script src="/_sdk/element_sdk.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&amp;family=Plus+Jakarta+Sans:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet">
+  <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        emerald: { 50:'#ecfdf5',100:'#d1fae5',200:'#a7f3d0',300:'#6ee7b7',400:'#34d399',500:'#10b981',600:'#059669',700:'#047857',800:'#065f46',900:'#064e3b' },
+                        gold: { 50:'#fffbeb',100:'#fef3c7',200:'#fde68a',300:'#fcd34d',400:'#fbbf24',500:'#f59e0b',600:'#d97706',700:'#b45309' }
+                    }
+                }
+            }
+        }
+    </script>
+      <style>
+        * { font-family: 'Plus Jakarta Sans', sans-serif; }
+        .font-display { font-family: 'Playfair Display', serif; }
+        .islamic-pattern {
+            background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M30 0L60 30L30 60L0 30Z' fill='none' stroke='%23059669' stroke-width='0.5' opacity='0.08'/%3E%3Cpath d='M30 10L50 30L30 50L10 30Z' fill='none' stroke='%23d97706' stroke-width='0.3' opacity='0.06'/%3E%3C/svg%3E");
+        }
+        .card-hover { transition: all 0.3s cubic-bezier(0.4,0,0.2,1); }
+        .card-hover:hover { transform: translateY(-4px); box-shadow: 0 20px 40px rgba(5,150,105,0.15); }
+        .gradient-border { background: linear-gradient(135deg, #059669, #d97706); padding: 2px; border-radius: 16px; }
+        .gradient-border > div { background: white; border-radius: 14px; }
+        @keyframes float { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-6px)} }
+        .float-anim { animation: float 3s ease-in-out infinite; }
+        @keyframes shimmer { 0%{background-position:-200% 0} 100%{background-position:200% 0} }
+        .shimmer { background: linear-gradient(90deg, transparent, rgba(255,255,255,0.4), transparent); background-size: 200% 100%; animation: shimmer 2s infinite; }
+        .progress-glow { box-shadow: 0 0 12px rgba(5,150,105,0.4); }
+        ::-webkit-scrollbar { width: 4px; }
+        ::-webkit-scrollbar-thumb { background: #059669; border-radius: 4px; }
+    </style>
+  <style>body { box-sizing: border-box; }</style>
+  <script src="/_sdk/data_sdk.js" type="text/javascript"></script>
+ </head>
+ <body class="h-full bg-white">
+  <div id="app" class="h-full overflow-auto islamic-pattern"><!-- Login/Splash Screen -->
+   <div id="splash-screen" class="h-full flex flex-col items-center justify-center p-6 relative">
+    <div class="absolute inset-0 bg-gradient-to-b from-emerald-900/5 via-transparent to-gold-400/5"></div>
+    <div class="relative z-10 text-center max-w-sm mx-auto"><!-- Logo -->
+     <div class="mb-6 float-anim">
+      <div class="w-28 h-28 mx-auto rounded-full bg-white flex items-center justify-center shadow-2xl ring-4 ring-gold-300/30"><img src="https://i.ibb.co.com/bjM6zPcD/Logo-Full-4.png" alt="Logo MAN 3 Kota Makassar" class="w-24 h-24 rounded-full object-cover" loading="lazy" onerror="this.style.display='none'; this.parentElement.innerHTML='<svg viewBox=\'0 0 80 80\' class=\'w-20 h-20\'><circle cx=\'40\' cy=\'40\' r=\'35\' fill=\'%23fbbf24\'/><text x=\'40\' y=\'48\' text-anchor=\'middle\' font-size=\'14\' font-weight=\'bold\' fill=\'%23065f46\'>MAN 3</text></svg>';">
+      </div>
+     </div>
+     <h1 id="splash-title" class="font-display text-3xl font-bold text-emerald-800 mb-2">APPAKABAJI</h1>
+     <p class="text-lg font-semibold text-gold-600 mb-3">Learning App</p>
+     <p class="text-sm text-emerald-700/80 leading-relaxed mb-8 px-4">Aplikasi Pembelajaran Al-Qur'an Hadis Berbasis Konstruksi Pengetahuan dan Berpikir Kritis (21CLD)</p><!-- Decorative line -->
+     <div class="flex items-center justify-center gap-3 mb-8">
+      <div class="h-px w-12 bg-gradient-to-r from-transparent to-gold-400"></div>
+      <svg class="w-5 h-5 text-gold-500" viewbox="0 0 24 24" fill="currentColor">
+       <path d="M12 2l2.4 7.4h7.6l-6 4.6 2.3 7-6.3-4.6-6.3 4.6 2.3-7-6-4.6h7.6z" />
+      </svg>
+      <div class="h-px w-12 bg-gradient-to-l from-transparent to-gold-400"></div>
+     </div><button onclick="showDashboard()" class="w-full py-4 bg-gradient-to-r from-emerald-600 to-emerald-700 text-white font-semibold rounded-2xl shadow-lg hover:shadow-emerald-500/30 hover:scale-[1.02] transition-all duration-300 text-lg"> Mulai Belajar <span class="ml-2">→</span> </button>
+     <p class="mt-4 text-xs text-emerald-600/60">MAN 3 Kota Makassar</p>
+    </div>
+   </div><!-- Dashboard -->
+   <div id="dashboard" class="hidden min-h-full pb-24"><!-- Top Bar -->
+    <div class="sticky top-0 z-50 bg-white/90 backdrop-blur-lg border-b border-emerald-100 px-4 py-3">
+     <div class="flex items-center justify-between max-w-lg mx-auto">
+      <div class="flex items-center gap-3">
+       <div class="w-10 h-10 rounded-full bg-gradient-to-br from-emerald-500 to-emerald-700 flex items-center justify-center text-white font-bold text-sm shadow-md">
+        A
+       </div>
+       <div>
+        <p id="greeting-text" class="text-xs text-emerald-600 font-medium">Assalamu'alaikum, Selamat Belajar</p>
+        <p class="text-sm font-bold text-emerald-900">Siswa Kelas XI PK</p>
+       </div>
+      </div><button class="w-9 h-9 rounded-full bg-emerald-50 flex items-center justify-center"> <i data-lucide="bell" class="w-4 h-4 text-emerald-700"></i> </button>
+     </div>
+    </header><!-- Progress Bar -->
+    <div class="px-4 pt-4 max-w-lg mx-auto fade-in fade-in-delay-1">
+     <div class="bg-gradient-to-r from-emerald-50 to-gold-50 rounded-xl p-3.5 border border-emerald-100">
+      <div class="flex items-center justify-between mb-2"><span class="text-xs font-semibold text-emerald-800 flex items-center gap-1.5"> <i data-lucide="brain" class="w-3.5 h-3.5 text-gold-500"></i> Level Berpikir Kritis: <span class="text-gold-600">Analyst</span> </span> <span class="text-xs font-bold text-emerald-700">72%</span>
+      </div>
+      <div class="w-full h-2 bg-emerald-100 rounded-full overflow-hidden">
+       <div class="h-full w-[72%] bg-gradient-to-r from-emerald-500 to-gold-400 rounded-full progress-glow"></div>
+      </div>
+     </div>
+    </div><!-- Section: Hakikat Penciptaan Manusia -->
+    <div class="px-4 pt-5 max-w-lg mx-auto fade-in fade-in-delay-2">
+     <h2 class="text-lg font-extrabold text-emerald-900 mb-3">Hakikat Penciptaan Manusia</h2><!-- Illustration -->
+     <div class="rounded-2xl bg-gradient-to-br from-emerald-600 via-emerald-700 to-emerald-900 p-5 mb-5 relative overflow-hidden">
+      <div class="absolute top-0 right-0 w-32 h-32 bg-gold-400/10 rounded-full -translate-y-1/2 translate-x-1/2"></div>
+      <div class="absolute bottom-0 left-0 w-20 h-20 bg-emerald-400/20 rounded-full translate-y-1/2 -translate-x-1/2"></div>
+      <div class="relative z-10 flex items-center gap-4">
+       <div class="float-anim">
+        <div class="w-16 h-16 rounded-xl bg-white/15 backdrop-blur flex items-center justify-center"><i data-lucide="book-open" class="w-8 h-8 text-gold-300"></i>
+        </div>
+       </div>
+       <div>
+        <p class="text-white font-bold text-sm">Pembelajaran Digital Abad 21</p>
+        <p class="text-emerald-200 text-xs mt-1">Konstruksi pengetahuan melalui eksplorasi ayat &amp; hadis</p>
+       </div>
+      </div>
+     </div>
+    </div><!-- Search -->
+    <div class="px-4 max-w-lg mx-auto fade-in fade-in-delay-2">
+     <div class="search-glow flex items-center gap-2 bg-emerald-50/80 border border-emerald-200 rounded-xl px-4 py-2.5 transition-all"><i data-lucide="search" class="w-4 h-4 text-emerald-500"></i> <input type="text" id="search-input" placeholder="Cari ayat Al-Qur'an yang relevan..." class="bg-transparent w-full text-sm outline-none placeholder-emerald-400 text-emerald-800" oninput="filterContent()">
+     </div>
+    </div><!-- Section: Eksplor Ayat & Hadis -->
+    <div class="px-4 pt-5 max-w-lg mx-auto fade-in fade-in-delay-3">
+     <div class="flex items-center gap-2 mb-4">
+      <div class="w-1 h-6 rounded-full bg-gradient-to-b from-emerald-500 to-gold-400"></div>
+      <h2 class="text-lg font-extrabold text-emerald-900">Eksplor Ayat &amp; Hadis</h2>
+     </div><!-- Ayat Card -->
+     <div id="ayat-section" class="space-y-4">
+      <div class="ayat-card rounded-xl p-4 shadow-sm card-hover">
+       <div class="flex items-center justify-between mb-3"><span class="text-xs font-bold text-emerald-700 bg-emerald-100 px-2.5 py-1 rounded-full">QS az-Zariyat [51]: 56</span> <button class="w-7 h-7 rounded-full bg-gold-100 flex items-center justify-center" onclick="toggleBookmark(this)"> <i data-lucide="bookmark" class="w-3.5 h-3.5 text-gold-600"></i> </button>
+       </div>
+       <div class="font-arabic text-right text-lg leading-[2.2] text-emerald-900 mb-4 p-3 bg-white/60 rounded-lg">
+       وَمَا خَلَقْتُ ٱلْجِنَّ وَٱلْإِنسَ إِلَّا لِيَعْبُدُونِ
+       </div>
+       </div><!-- Translation -->
+       <details class="mt-3"><summary class="text-xs font-semibold text-emerald-600 cursor-pointer hover:text-emerald-800 transition-colors flex items-center gap-1"> <i data-lucide="languages" class="w-3.5 h-3.5"></i> Lihat Terjemahan </summary>
+        <div class="mt-3 text-xs text-emerald-800 leading-relaxed space-y-2 bg-emerald-50/50 p-3 rounded-lg">
+         <p><strong>56.</strong> Dan aku tidak menciptakan jin dan manusia melainkan supaya mereka mengabdi kepada-Ku."</p>
+        </div>
+       </details>
+      </div><!-- Feature Grid -->
+      <div class="grid grid-cols-2 gap-3 mt-5">
+       <div class="card-hover bg-white border border-emerald-100 rounded-xl p-4 shadow-sm cursor-pointer" onclick="showToast('Tafsir & Analisis')">
+        <div class="w-10 h-10 rounded-lg bg-gradient-to-br from-emerald-400 to-emerald-600 flex items-center justify-center mb-3 shadow"><i data-lucide="brain" class="w-5 h-5 text-white"></i>
+        </div>
+        <p class="text-xs font-bold text-emerald-900">Tafsir & Analisis</p>
+        <p class="text-[10px] text-emerald-600 mt-0.5">Eksplorasi makna mendalam</p>
+       </div>
+       <div class="card-hover bg-white border border-emerald-100 rounded-xl p-4 shadow-sm cursor-pointer" onclick="showToast('Critical Thinking Lab')">
+        <div class="w-10 h-10 rounded-lg bg-gradient-to-br from-gold-400 to-gold-600 flex items-center justify-center mb-3 shadow"><i data-lucide="puzzle" class="w-5 h-5 text-white"></i>
+        </div>
+        <p class="text-xs font-bold text-emerald-900">Critical Thinking Lab</p>
+        <p class="text-[10px] text-emerald-600 mt-0.5">Latihan 21CLD</p>
+       </div>
+       <div class="card-hover bg-white border border-emerald-100 rounded-xl p-4 shadow-sm cursor-pointer" onclick="showToast('Mind Connettion')">
+        <div class="w-10 h-10 rounded-lg bg-gradient-to-br from-emerald-500 to-teal-600 flex items-center justify-center mb-3 shadow"><i data-lucide="network" class="w-5 h-5 text-white"></i>
+        </div>
+        <p class="text-xs font-bold text-emerald-900">Mind Connettion</p>
+        <p class="text-[10px] text-emerald-600 mt-0.5">konsep lintas disiplin &amp; refleksi</p>
+       </div>
+       <div class="card-hover bg-white border border-emerald-100 rounded-xl p-4 shadow-sm cursor-pointer" onclick="showToast('Challenge & Game')">
+        <div class="w-10 h-10 rounded-lg bg-gradient-to-br from-gold-500 to-orange-500 flex items-center justify-center mb-3 shadow"><i data-lucide="trophy" class="w-5 h-5 text-white"></i>
+        </div>
+        <p class="text-xs font-bold text-emerald-900">Challenge & Game</p>
+        <p class="text-[10px] text-emerald-600 mt-0.5">Uji pemahaman</p>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div><!-- Bottom Nav -->
+   <nav id="bottom-nav" class="hidden fixed bottom-0 left-0 right-0 bg-white/95 backdrop-blur-md border-t border-emerald-100 px-4 py-2 z-50">
+    <div class="flex items-center justify-around max-w-lg mx-auto"><button class="flex flex-col items-center gap-0.5 text-emerald-700"> <i data-lucide="home" class="w-5 h-5"></i> <span class="text-[10px] font-semibold">Home</span> </button> <button class="flex flex-col items-center gap-0.5 text-emerald-400"> <i data-lucide="book-open" class="w-5 h-5"></i> <span class="text-[10px]">Materi</span> </button> <button class="flex flex-col items-center gap-0.5 text-emerald-400"> <i data-lucide="bar-chart-3" class="w-5 h-5"></i> <span class="text-[10px]">Progress</span> </button> <button class="flex flex-col items-center gap-0.5 text-emerald-400"> <i data-lucide="user" class="w-5 h-5"></i> <span class="text-[10px]">Profil</span> </button>
+    </div>
+   </nav><!-- Toast -->
+   <div id="toast" class="fixed top-4 left-1/2 -translate-x-1/2 bg-emerald-800 text-white text-xs font-medium px-4 py-2.5 rounded-xl shadow-xl z-[100] transition-all duration-300 opacity-0 pointer-events-none"><span id="toast-text"></span>
+   </div>
+  </div>
+  <script>
+    const defaultConfig = {
+        app_title: 'APPAKABAJI Learning App',
+        greeting: "Assalamu'alaikum, Selamat Belajar",
+        background_color: '#ffffff',
+        surface_color: '#ecfdf5',
+        text_color: '#064e3b',
+        primary_action: '#059669',
+        secondary_action: '#d97706',
+        font_family: 'Plus Jakarta Sans',
+        font_size: 14
+    };
+
+    function applyConfig(config) {
+        const title = document.getElementById('app-title');
+        const greeting = document.getElementById('greeting-text');
+        if (title) title.textContent = config.app_title || defaultConfig.app_title;
+        if (greeting) greeting.textContent = config.greeting || defaultConfig.greeting;
+        document.body.style.fontFamily = `${config.font_family || defaultConfig.font_family}, sans-serif`;
+    }
+
+    window.elementSdk.init({
+        defaultConfig,
+        onConfigChange: async (config) => { applyConfig(config); },
+        mapToCapabilities: (config) => ({
+            recolorables: [
+                { get: () => config.background_color || defaultConfig.background_color, set: (v) => { config.background_color = v; window.elementSdk.setConfig({ background_color: v }); } },
+                { get: () => config.surface_color || defaultConfig.surface_color, set: (v) => { config.surface_color = v; window.elementSdk.setConfig({ surface_color: v }); } },
+                { get: () => config.text_color || defaultConfig.text_color, set: (v) => { config.text_color = v; window.elementSdk.setConfig({ text_color: v }); } },
+                { get: () => config.primary_action || defaultConfig.primary_action, set: (v) => { config.primary_action = v; window.elementSdk.setConfig({ primary_action: v }); } },
+                { get: () => config.secondary_action || defaultConfig.secondary_action, set: (v) => { config.secondary_action = v; window.elementSdk.setConfig({ secondary_action: v }); } }
+            ],
+            borderables: [],
+            fontEditable: {
+                get: () => config.font_family || defaultConfig.font_family,
+                set: (v) => { config.font_family = v; window.elementSdk.setConfig({ font_family: v }); }
+            },
+            fontSizeable: {
+                get: () => config.font_size || defaultConfig.font_size,
+                set: (v) => { config.font_size = v; window.elementSdk.setConfig({ font_size: v }); }
+            }
+        }),
+        mapToEditPanelValues: (config) => new Map([
+            ['app_title', config.app_title || defaultConfig.app_title],
+            ['greeting', config.greeting || defaultConfig.greeting]
+        ])
+    });
+
+    function showDashboard() {
+        document.getElementById('splash-screen').classList.add('hidden');
+        document.getElementById('dashboard').classList.remove('hidden');
+        document.getElementById('bottom-nav').classList.remove('hidden');
+        lucide.createIcons();
+    }
+
+    function showToast(msg) {
+        const toast = document.getElementById('toast');
+        document.getElementById('toast-text').textContent = msg + ' segera hadir!';
+        toast.classList.remove('opacity-0', 'pointer-events-none');
+        toast.classList.add('opacity-100');
+        setTimeout(() => { toast.classList.add('opacity-0', 'pointer-events-none'); toast.classList.remove('opacity-100'); }, 2000);
+    }
+
+    function toggleBookmark(btn) {
+        btn.classList.toggle('bg-gold-400');
+        btn.classList.toggle('bg-gold-100');
+    }
+
+    function filterContent() {
+        const q = document.getElementById('search-input').value.toLowerCase();
+        const section = document.getElementById('ayat-section');
+        if (q && !('baqarah khalifah adam penciptaan manusia'.includes(q))) {
+            section.style.opacity = '0.4';
+        } else {
+            section.style.opacity = '1';
+        }
+    }
+
+    lucide.createIcons();
+</script>
+ <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9fb645c10490fd7f',t:'MTc3ODcyMzY0MS4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
